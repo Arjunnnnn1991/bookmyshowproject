@@ -14,3 +14,9 @@ app.include_router(bookings.router)
 @app.get("/")
 def root():
     return {"status": "ok"}
+
+from app.redis_client import r
+
+@app.get('/redis')
+async def check_redis():
+    return {'redis': await r.ping()}
